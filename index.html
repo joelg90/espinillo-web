@@ -255,9 +255,12 @@
         letter-spacing:.14em;font-size:.78rem;color:var(--oxide-bright);
         text-align:right;flex:none;
       }
-      /* El tallo con púas que separa las dos mitades */
-      .thorn-divider{width:26px;align-self:stretch}
+      /* La espina que separa las dos mitades, dibujada como la del logo:
+         una púa central larga y ahusada en óxido, con púas laterales
+         curvas y puntiagudas alternadas y raíces finas en la base. */
+      .thorn-divider{width:clamp(2.75rem,4.5vw,3.5rem);align-self:stretch}
       .thorn-divider svg{display:block;width:100%;height:100%}
+      .thorn-divider .thorn-h{display:none}
       /* Mitad derecha: el carrusel, sin nombres sobre las fotos */
       .book{
         overflow:hidden;min-width:0;
@@ -284,11 +287,14 @@
         box-shadow:inset 0 0 0 1px rgba(15,13,10,.35),inset 0 -3.2rem 3.5rem -2.2rem rgba(15,13,10,.55);
       }
       .shot img{width:100%;height:100%;object-fit:cover}
-      /* En celular: nombres arriba, un resto del tallo acostado como
-         separador y el carrusel abajo, sin desborde horizontal. */
+      /* En celular: nombres arriba, la misma espina acostada como
+         separador (púa a la izquierda, raíces a la derecha) y el
+         carrusel abajo, sin desborde horizontal. */
       @media (max-width:820px){
         .banda-split{grid-template-columns:1fr}
-        .thorn-divider{width:min(220px,60%);height:26px;justify-self:center}
+        .thorn-divider{width:min(320px,82%);height:3.6rem;justify-self:center}
+        .thorn-divider .thorn-v{display:none}
+        .thorn-divider .thorn-h{display:block}
         .shot{width:clamp(13.5rem,62vw,17rem)}
       }
       /* Con movimiento reducido la animación global ya queda anulada:
@@ -454,14 +460,110 @@
               </ul>
             </div>
             <div class="thorn-divider" aria-hidden="true">
-              <svg viewBox="0 0 26 320" preserveAspectRatio="none" focusable="false">
-                <path d="M13 4 C 10 70, 16 130, 13 190 C 11 240, 15 285, 13 316" fill="none" stroke="#59613F" stroke-width="1.6" stroke-linecap="round"/>
-                <g fill="#7A3B24">
-                  <path d="M13 42 L3 30 L14 32 Z"/>
-                  <path d="M13 96 L23 84 L12 86 Z"/>
-                  <path d="M13 150 L3 138 L14 140 Z"/>
-                  <path d="M13 204 L23 192 L12 194 Z"/>
-                  <path d="M13 258 L3 246 L14 248 Z"/>
+              <!-- Espina vertical (escritorio): púa central ahusada en óxido
+                   como la del logo, púas laterales curvas alternadas y
+                   raíces finas ramificadas en la base. -->
+              <svg class="thorn-v" viewBox="0 0 72 420" preserveAspectRatio="none" focusable="false">
+                <defs>
+                  <linearGradient id="espinaTallo" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#2E1D10"/>
+                    <stop offset=".38" stop-color="#6E3A20"/>
+                    <stop offset=".55" stop-color="#A05A30"/>
+                    <stop offset=".72" stop-color="#7A3B24"/>
+                    <stop offset="1" stop-color="#241608"/>
+                  </linearGradient>
+                  <linearGradient id="espinaPuaL" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#C07B45"/>
+                    <stop offset=".5" stop-color="#7A3B24"/>
+                    <stop offset="1" stop-color="#3A2415"/>
+                  </linearGradient>
+                  <linearGradient id="espinaPuaR" x1="1" y1="0" x2="0" y2="0">
+                    <stop offset="0" stop-color="#C07B45"/>
+                    <stop offset=".5" stop-color="#7A3B24"/>
+                    <stop offset="1" stop-color="#3A2415"/>
+                  </linearGradient>
+                </defs>
+                <!-- Raíces de la base, en musgo y óxido -->
+                <g fill="none" stroke-linecap="round">
+                  <path d="M36 338 C30 356 19 366 6 374" stroke="#7A3B24" stroke-width="2.2"/>
+                  <path d="M35 338 C33 360 25 380 12 398" stroke="#59613F" stroke-width="2"/>
+                  <path d="M36 338 C36 362 31 384 24 404" stroke="#5C2E1B" stroke-width="1.8"/>
+                  <path d="M37 338 C39 362 45 384 54 402" stroke="#59613F" stroke-width="2"/>
+                  <path d="M36 338 C42 356 54 366 67 373" stroke="#7A3B24" stroke-width="2.2"/>
+                  <path d="M36 340 C33 352 28 362 20 370" stroke="#9AA66E" stroke-width="1.1"/>
+                  <path d="M36 340 C40 352 46 362 54 369" stroke="#9AA66E" stroke-width="1.1"/>
+                  <path d="M24 366 C20 372 15 376 9 379" stroke="#59613F" stroke-width="1"/>
+                  <path d="M45 380 C50 386 56 390 63 393" stroke="#7A3B24" stroke-width="1"/>
+                  <path d="M28 384 C24 390 19 395 13 399" stroke="#7A3B24" stroke-width="1"/>
+                  <path d="M33 388 C31 395 28 401 24 407" stroke="#59613F" stroke-width="1"/>
+                </g>
+                <!-- Púa central: larga, fina y ahusada, como la del logo -->
+                <path d="M36 3 C37.6 55 38.4 110 38.2 168 C38 226 38.8 282 40.2 338 L31.8 338 C33 282 33.8 226 33.6 168 C33.4 110 34.4 55 36 3 Z" fill="url(#espinaTallo)" stroke="#1D1208" stroke-width=".8"/>
+                <!-- Púas laterales curvas y puntiagudas, alternadas -->
+                <g stroke="#241608" stroke-width=".7">
+                  <path d="M34.8 60 C30 55.5 24.5 49 20 41 C27 45.5 32 49 35.8 52.5 Z" fill="url(#espinaPuaL)"/>
+                  <path d="M34.2 108 C26 100 15 88 6 70 C17 78 28 84 35.8 90 Z" fill="url(#espinaPuaL)"/>
+                  <path d="M37.8 160 C46 152 57 140 66 122 C55 130 44 136 36.2 142 Z" fill="url(#espinaPuaR)"/>
+                  <path d="M34.4 212 C27.5 205.5 19.5 196 12.5 184 C21 190 29.5 194.5 35.8 198.5 Z" fill="url(#espinaPuaL)"/>
+                  <path d="M37.6 259 C44.5 252.5 52.5 243 59.5 231 C51 237 42.5 241.5 36.2 245.5 Z" fill="url(#espinaPuaR)"/>
+                  <path d="M37.8 305 C43 300.5 49 294.5 53.5 287 C47 291 41.5 294.5 37 297.5 Z" fill="url(#espinaPuaR)"/>
+                </g>
+                <!-- Filo y grietas de la púa central -->
+                <g fill="none" stroke-linecap="round">
+                  <path d="M36.2 16 C36.9 90 36.7 200 37.4 326" stroke="#D8C7AE" stroke-width="1.1" opacity=".28"/>
+                  <path d="M33.9 40 C34.3 120 34.1 230 35 330" stroke="#1D1208" stroke-width="1" opacity=".55"/>
+                  <path d="M35 120 l2.5 10 M37 210 l-2 9 M35.5 268 l2.5 8" stroke="#1D1208" stroke-width=".9" opacity=".5"/>
+                  <path d="M33 103 C25 95 17 85 10 74" stroke="#D8C7AE" stroke-width="1" opacity=".3"/>
+                  <path d="M39 155 C47 147 55 137 62 127" stroke="#D8C7AE" stroke-width="1" opacity=".3"/>
+                </g>
+              </svg>
+              <!-- Espina horizontal (celular): la misma púa acostada,
+                   punta a la izquierda y raíces a la derecha. -->
+              <svg class="thorn-h" viewBox="0 0 420 72" preserveAspectRatio="none" focusable="false">
+                <defs>
+                  <linearGradient id="espinaTalloH" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#2E1D10"/>
+                    <stop offset=".38" stop-color="#6E3A20"/>
+                    <stop offset=".55" stop-color="#A05A30"/>
+                    <stop offset=".72" stop-color="#7A3B24"/>
+                    <stop offset="1" stop-color="#241608"/>
+                  </linearGradient>
+                  <linearGradient id="espinaPuaU" x1="0" y1="1" x2="0" y2="0">
+                    <stop offset="0" stop-color="#3A2415"/>
+                    <stop offset=".5" stop-color="#7A3B24"/>
+                    <stop offset="1" stop-color="#C07B45"/>
+                  </linearGradient>
+                  <linearGradient id="espinaPuaD" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#3A2415"/>
+                    <stop offset=".5" stop-color="#7A3B24"/>
+                    <stop offset="1" stop-color="#C07B45"/>
+                  </linearGradient>
+                </defs>
+                <g fill="none" stroke-linecap="round">
+                  <path d="M338 36 C356 42 366 53 374 66" stroke="#7A3B24" stroke-width="2.2"/>
+                  <path d="M338 37 C360 39 380 47 398 60" stroke="#59613F" stroke-width="2"/>
+                  <path d="M338 36 C362 36 384 41 404 48" stroke="#5C2E1B" stroke-width="1.8"/>
+                  <path d="M338 35 C362 33 384 27 402 18" stroke="#59613F" stroke-width="2"/>
+                  <path d="M338 36 C356 30 366 18 373 5" stroke="#7A3B24" stroke-width="2.2"/>
+                  <path d="M340 36 C352 39 362 44 370 52" stroke="#9AA66E" stroke-width="1.1"/>
+                  <path d="M340 36 C352 32 362 26 369 18" stroke="#9AA66E" stroke-width="1.1"/>
+                  <path d="M366 48 C372 52 376 57 379 63" stroke="#59613F" stroke-width="1"/>
+                  <path d="M380 27 C386 22 390 16 393 9" stroke="#7A3B24" stroke-width="1"/>
+                  <path d="M384 44 C390 48 395 53 399 59" stroke="#7A3B24" stroke-width="1"/>
+                  <path d="M388 39 C395 41 401 44 407 48" stroke="#59613F" stroke-width="1"/>
+                </g>
+                <path d="M3 36 C55 34.4 110 33.6 168 33.8 C226 34 282 33.2 338 31.8 L338 40.2 C282 39 226 38.2 168 38.4 C110 38.6 55 37.6 3 36 Z" fill="url(#espinaTalloH)" stroke="#1D1208" stroke-width=".8"/>
+                <g stroke="#241608" stroke-width=".7">
+                  <path d="M60 37.2 C55.5 42 49 47.5 41 52 C45.5 45 49 40 52.5 36.2 Z" fill="url(#espinaPuaD)"/>
+                  <path d="M108 37.8 C100 46 88 57 70 66 C78 55 84 44 90 36.2 Z" fill="url(#espinaPuaD)"/>
+                  <path d="M160 34.2 C152 26 140 15 122 6 C130 17 136 28 142 35.8 Z" fill="url(#espinaPuaU)"/>
+                  <path d="M212 37.6 C205.5 44.5 196 52.5 184 59.5 C190 51 194.5 42.5 198.5 36.2 Z" fill="url(#espinaPuaD)"/>
+                  <path d="M259 34.4 C252.5 27.5 243 19.5 231 12.5 C237 21 241.5 29.5 245.5 35.8 Z" fill="url(#espinaPuaU)"/>
+                  <path d="M305 34.2 C300.5 29 294.5 23 287 18.5 C291 25 294.5 30.5 297.5 35 Z" fill="url(#espinaPuaU)"/>
+                </g>
+                <g fill="none" stroke-linecap="round">
+                  <path d="M16 36.2 C90 36.9 200 36.7 326 37.4" stroke="#D8C7AE" stroke-width="1.1" opacity=".28"/>
+                  <path d="M40 33.9 C120 34.3 230 34.1 330 35" stroke="#1D1208" stroke-width="1" opacity=".55"/>
                 </g>
               </svg>
             </div>
