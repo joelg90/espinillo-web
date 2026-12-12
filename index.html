@@ -202,7 +202,9 @@
       .hero-line{margin:0;font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.14em;font-size:clamp(.8rem,2.4vw,.95rem);color:var(--bone)}
       .hero-line strong{color:var(--bone-bright)}
       .hero-line .sep{color:var(--oxide-bright);padding:0 .35em}
-      .hero-ctas{display:flex;gap:.7rem;flex-wrap:wrap;justify-content:center}
+      .hero-ctas{display:flex;gap:.7rem;flex-wrap:wrap;justify-content:center;align-items:stretch}
+      .btn-fecha{flex-direction:column;gap:.1rem;padding-top:.55rem;padding-bottom:.55rem;line-height:1.15}
+      .btn-fecha small{font-size:.62rem;font-weight:500;letter-spacing:.22em;color:var(--muted)}
       .hero-pause{position:absolute;right:1rem;bottom:1rem;z-index:3;width:2.6rem;height:2.6rem;border-radius:50%;border:1px solid var(--line-soft);background:rgba(15,13,10,.55);color:var(--bone);cursor:pointer;font-size:.8rem;line-height:1}
       .hero-pause:hover{color:var(--bone-bright);border-color:var(--line)}
       .hero-spacer{flex:1 1 auto}
@@ -459,10 +461,10 @@
         <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/logo-loop-poster.jpg" aria-hidden="true"><source src="assets/logo-loop.mp4" type="video/mp4" /></video>
         <div class="hero-spacer" aria-hidden="true"></div>
         <div class="hero-foot">
-          <p class="hero-line"><strong>Donde empieza el ruido</strong><span class="sep">·</span>Metal desde Gualeguaychú<span class="sep">·</span>Disco debut en grabación</p>
+          <p class="hero-line">Metal desde Gualeguaychú</p>
           <div class="hero-ctas">
             <a class="btn btn-moss" href="#escuchar">Escuchar</a>
-            <a class="btn btn-ghost" href="#fecha">18/12 · Alfonsina Bar</a>
+            <a class="btn btn-ghost btn-fecha" href="#fecha"><span>18/12 · Alfonsina Bar</span><small>Fecha debut</small></a>
           </div>
         </div>
         <button class="hero-pause" id="heroPause" type="button" aria-label="Pausar el logo animado">❚❚</button>
