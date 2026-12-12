@@ -195,7 +195,11 @@
          el nombre; el fondo uniforme del propio video se funde con el
          carbón de la portada. */
       @media (max-aspect-ratio:1/1){
-        .hero-video{object-fit:contain}
+        .hero{min-height:auto;padding-top:4.2rem}
+        .hero-video{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+        .hero-spacer{display:none}
+        .hero-foot{padding-top:1.1rem}
+        .hero-pause{bottom:auto;top:calc(4.2rem + 52vw)}
       }
 
       .hero-foot{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:.9rem;padding:0 1.25rem 1.6rem;text-align:center}
@@ -264,19 +268,26 @@
         letter-spacing:.14em;font-size:.78rem;color:var(--oxide-bright);
         text-align:right;flex:none;white-space:nowrap;
       }
+      .member-btn{background:none;border:0;padding:0;cursor:pointer;text-align:left;min-height:0}
+      .member-btn:hover,.member-btn:focus-visible{color:var(--oxide-bright)}
+      .shot{cursor:pointer}
+      .lightbox{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(10,8,6,.92);padding:1.2rem}
+      .lightbox.open{display:flex}
+      .lightbox figure{margin:0;max-width:min(92vw,34rem);text-align:center}
+      .lightbox img{width:100%;max-height:76svh;object-fit:contain;border-radius:8px;border:1px solid var(--line)}
+      .lightbox figcaption{margin-top:.9rem;font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.12em;color:var(--bone-bright)}
+      .lightbox figcaption small{display:block;color:var(--oxide-bright);letter-spacing:.2em;margin-top:.2rem}
+      .lightbox button{position:absolute;width:2.8rem;height:2.8rem;border-radius:50%;border:1px solid var(--line);background:rgba(15,13,10,.7);color:var(--bone-bright);cursor:pointer;font-size:1.1rem}
+      .lb-close{top:1rem;right:1rem}.lb-prev{left:.8rem;top:50%}.lb-next{right:.8rem;top:50%}
       /* Mitad derecha: el carrusel, sin nombres sobre las fotos */
       .book{
-        overflow:hidden;min-width:0;
+        overflow:hidden;min-width:0;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;
         -webkit-mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent);
         mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent);
       }
-      .book-track{
-        display:flex;width:max-content;
-        animation:bookScroll 64s linear infinite;
-      }
-      .book:hover .book-track,
-      .book:focus-within .book-track,
-      .book.paused .book-track{animation-play-state:paused}
+      .book:active{cursor:grabbing}
+      .book-track{display:flex;width:max-content;will-change:transform}
+      .book img{-webkit-user-drag:none;pointer-events:none}
       .book-group{display:flex;gap:.9rem;padding-right:.9rem}
       @keyframes bookScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
       .shot{
@@ -309,9 +320,7 @@
       }
       /* Con movimiento reducido la animación global ya queda anulada:
          el book se recorre deslizando a mano, sin desborde de página. */
-      @media (prefers-reduced-motion: reduce){
-        .book{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
-      }
+
 
       /* ---------- Escuchar / Archivo Sonoro ---------- */
       .escuchar-card{
@@ -486,7 +495,7 @@
               <img src="assets/img/img-2f6270817888.webp" alt="Emblema de Espinillo: la espina circular con raíces, sin el nombre" />
             </div>
             <h3>Archivo Sonoro</h3>
-            <p>El disco debut de Espinillo está en grabación. Mientras tanto, el archivo de la etapa anterior, completo para escuchar.</p>
+            <p>Disco en proceso de grabación. Mientras tanto, podés escuchar lo de la etapa anterior.</p>
             <div class="escuchar-discs">
               <span class="disc-tag">Sombras de la destrucción <small>Disco</small></span>
               <span class="disc-tag">Núcleo <small>Demo</small></span>
@@ -520,76 +529,76 @@
                 <h2>La banda</h2>
               </div>
               <ul class="lineup">
-                <li><span class="member-name">Cono</span><span class="member-role">Voz principal</span></li>
-                <li><span class="member-name">Joaco</span><span class="member-role">Guitarra y segunda voz</span></li>
-                <li><span class="member-name">Martín</span><span class="member-role">Guitarra</span></li>
-                <li><span class="member-name">Joel</span><span class="member-role">Bajo</span></li>
-                <li><span class="member-name">Jeremías</span><span class="member-role">Batería</span></li>
+                <li><button class="member-name member-btn" type="button" data-member="0" aria-label="Ver fotos de Cono">Cono</button><span class="member-role">Voz principal</span></li>
+                <li><button class="member-name member-btn" type="button" data-member="1" aria-label="Ver fotos de Joaco">Joaco</button><span class="member-role">Guitarra y segunda voz</span></li>
+                <li><button class="member-name member-btn" type="button" data-member="2" aria-label="Ver fotos de Martín">Martín</button><span class="member-role">Guitarra</span></li>
+                <li><button class="member-name member-btn" type="button" data-member="3" aria-label="Ver fotos de Joel">Joel</button><span class="member-role">Bajo</span></li>
+                <li><button class="member-name member-btn" type="button" data-member="4" aria-label="Ver fotos de Jeremías">Jeremías</button><span class="member-role">Batería</span></li>
               </ul>
             </div>
             <div class="book" id="book" aria-label="Fotos de los integrantes de Espinillo en vivo y en ensayo">
               <div class="book-track">
                 <div class="book-group">
-                  <figure class="shot">
+                  <figure class="shot" data-member="0">
                     <img src="assets/img/img-4390af620c5e.webp" alt="Cono cantando en vivo" loading="lazy" />
                   </figure>
-                  <figure class="shot">
+                  <figure class="shot" data-member="1">
                     <img src="assets/img/img-4adc6987ecf3.webp" alt="Joaco tocando la guitarra en vivo" loading="lazy" />
                   </figure>
-                  <figure class="shot">
+                  <figure class="shot" data-member="2">
                     <img src="assets/img/img-49112185ca13.webp" alt="Martín tocando la guitarra en vivo" loading="lazy" />
                   </figure>
-                  <figure class="shot">
+                  <figure class="shot" data-member="3">
                     <img src="assets/img/img-80ffa2acc033.webp" alt="Joel tocando el bajo en vivo" loading="lazy" />
                   </figure>
-                  <figure class="shot">
+                  <figure class="shot" data-member="4">
                     <img src="assets/img/img-11da0425dfc8.webp" alt="Jeremías tocando la batería en el último ensayo" loading="lazy" />
                   </figure>
-                  <figure class="shot">
+                  <figure class="shot" data-member="0">
                     <img src="assets/img/img-a965a9438da9.webp" alt="Cono cantando en vivo" loading="lazy" />
                   </figure>
-                  <figure class="shot">
+                  <figure class="shot" data-member="1">
                     <img src="assets/img/img-c0be0a33633c.webp" alt="Joaco tocando la guitarra en vivo" loading="lazy" />
                   </figure>
-                  <figure class="shot">
+                  <figure class="shot" data-member="2">
                     <img src="assets/img/img-b737af374d90.webp" alt="Martín tocando la guitarra en vivo" loading="lazy" />
                   </figure>
-                  <figure class="shot">
+                  <figure class="shot" data-member="3">
                     <img src="assets/img/img-cd60019742b2.webp" alt="Joel tocando el bajo en vivo" loading="lazy" />
                   </figure>
-                  <figure class="shot">
+                  <figure class="shot" data-member="4">
                     <img src="assets/img/img-28222ebdfbb3.webp" alt="Jeremías tocando la batería en el último ensayo" loading="lazy" />
                   </figure>
                 </div>
                 <div class="book-group" aria-hidden="true">
-                  <figure class="shot">
+                  <figure class="shot" data-member="0">
                     <img src="assets/img/img-4390af620c5e.webp" alt="" loading="lazy" />
                   </figure>
-                  <figure class="shot">
+                  <figure class="shot" data-member="1">
                     <img src="assets/img/img-4adc6987ecf3.webp" alt="" loading="lazy" />
                   </figure>
-                  <figure class="shot">
+                  <figure class="shot" data-member="2">
                     <img src="assets/img/img-49112185ca13.webp" alt="" loading="lazy" />
                   </figure>
-                  <figure class="shot">
+                  <figure class="shot" data-member="3">
                     <img src="assets/img/img-80ffa2acc033.webp" alt="" loading="lazy" />
                   </figure>
-                  <figure class="shot">
+                  <figure class="shot" data-member="4">
                     <img src="assets/img/img-11da0425dfc8.webp" alt="" loading="lazy" />
                   </figure>
-                  <figure class="shot">
+                  <figure class="shot" data-member="0">
                     <img src="assets/img/img-a965a9438da9.webp" alt="" loading="lazy" />
                   </figure>
-                  <figure class="shot">
+                  <figure class="shot" data-member="1">
                     <img src="assets/img/img-c0be0a33633c.webp" alt="" loading="lazy" />
                   </figure>
-                  <figure class="shot">
+                  <figure class="shot" data-member="2">
                     <img src="assets/img/img-b737af374d90.webp" alt="" loading="lazy" />
                   </figure>
-                  <figure class="shot">
+                  <figure class="shot" data-member="3">
                     <img src="assets/img/img-cd60019742b2.webp" alt="" loading="lazy" />
                   </figure>
-                  <figure class="shot">
+                  <figure class="shot" data-member="4">
                     <img src="assets/img/img-28222ebdfbb3.webp" alt="" loading="lazy" />
                   </figure>
                 </div>
@@ -619,6 +628,12 @@
           <p class="merch-note"><strong>Las primeras remeras están en preparación.</strong><br />Cuando estén listas, se anuncian acá.</p>
         </div>
       </section>
+      <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto del integrante">
+        <button class="lb-close" type="button" aria-label="Cerrar">✕</button>
+        <button class="lb-prev" type="button" aria-label="Foto anterior">‹</button>
+        <figure><img alt="" /><figcaption></figcaption></figure>
+        <button class="lb-next" type="button" aria-label="Foto siguiente">›</button>
+      </div>
     </main>
 
     <footer class="site">
@@ -668,7 +683,78 @@
            (en escritorio alcanza con el hover, ya resuelto por CSS). */
         var book = document.getElementById('book');
         if (book) {
-          book.addEventListener('click', function () { book.classList.toggle('paused'); });
+          var track = book.querySelector('.book-track');
+          var group = book.querySelector('.book-group');
+          var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          var offset = 0, dragging = false, startX = 0, startOffset = 0, moved = 0, lastT = performance.now();
+          function half() { return group ? group.offsetWidth : track.scrollWidth / 2; }
+          function wrap() { var h = half(); if (h > 0) { while (offset <= -h) offset += h; while (offset > 0) offset -= h; } }
+          function frame(t) {
+            var dt = Math.min(50, t - lastT); lastT = t;
+            if (!dragging && !reduced) offset -= dt * 0.035;
+            wrap(); track.style.transform = 'translateX(' + offset + 'px)';
+            requestAnimationFrame(frame);
+          }
+          requestAnimationFrame(frame);
+          book.addEventListener('pointerdown', function (e) {
+            dragging = true; moved = 0; startX = e.clientX; startOffset = offset;
+            book.setPointerCapture(e.pointerId);
+          });
+          book.addEventListener('pointermove', function (e) {
+            if (!dragging) return;
+            var dx = e.clientX - startX; moved = Math.max(moved, Math.abs(dx));
+            offset = startOffset + dx; wrap();
+            track.style.transform = 'translateX(' + offset + 'px)';
+          });
+          function endDrag() { dragging = false; }
+          book.addEventListener('pointerup', endDrag);
+          book.addEventListener('pointercancel', endDrag);
+
+          /* Lightbox: tocar un nombre o una foto abre grande; flechas
+             o deslizar cambia entre las dos fotos del integrante. */
+          var members = [
+            ['Cono','Voz principal'],['Joaco','Guitarra y segunda voz'],
+            ['Martín','Guitarra'],['Joel','Bajo'],['Jeremías','Batería']
+          ];
+          var shots = Array.prototype.slice.call(book.querySelectorAll('.book-group:first-child .shot'));
+          var lb = document.getElementById('lightbox');
+          var lbImg = lb.querySelector('img'), lbCap = lb.querySelector('figcaption');
+          var curMember = 0, curShot = 0;
+          function memberShots(m) { return shots.filter(function (sh) { return +sh.dataset.member === m; }); }
+          function show(m, i) {
+            curMember = m; var list = memberShots(m);
+            curShot = ((i % list.length) + list.length) % list.length;
+            var img = list[curShot].querySelector('img');
+            lbImg.src = img.src; lbImg.alt = img.alt;
+            lbCap.innerHTML = members[m][0] + '<small>' + members[m][1] + '</small>';
+            lb.classList.add('open'); document.body.classList.add('locked');
+          }
+          function closeLb() { lb.classList.remove('open'); document.body.classList.remove('locked'); }
+          document.querySelectorAll('.member-btn').forEach(function (b) {
+            b.addEventListener('click', function () { show(+b.dataset.member, 0); });
+          });
+          book.addEventListener('click', function (e) {
+            if (moved > 8) return;
+            var sh = e.target.closest('.shot');
+            if (sh) show(+sh.dataset.member, 0);
+          });
+          lb.querySelector('.lb-close').addEventListener('click', closeLb);
+          lb.querySelector('.lb-prev').addEventListener('click', function () { show(curMember, curShot - 1); });
+          lb.querySelector('.lb-next').addEventListener('click', function () { show(curMember, curShot + 1); });
+          lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+          document.addEventListener('keydown', function (e) {
+            if (!lb.classList.contains('open')) return;
+            if (e.key === 'Escape') closeLb();
+            if (e.key === 'ArrowLeft') show(curMember, curShot - 1);
+            if (e.key === 'ArrowRight') show(curMember, curShot + 1);
+          });
+          var lbX = null;
+          lb.addEventListener('pointerdown', function (e) { lbX = e.clientX; });
+          lb.addEventListener('pointerup', function (e) {
+            if (lbX === null) return;
+            var dx = e.clientX - lbX; lbX = null;
+            if (Math.abs(dx) > 40) show(curMember, curShot + (dx < 0 ? 1 : -1));
+          });
         }
 
         /* Menú móvil */
