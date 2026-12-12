@@ -195,13 +195,14 @@
          el nombre; el fondo uniforme del propio video se funde con el
          carbón de la portada. */
       @media (max-aspect-ratio:1/1){
-        .hero{min-height:auto;padding-top:4.2rem}
-        .hero-video{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+        .hero{min-height:100svh;padding-top:4.2rem}
+        .hero-video{position:relative;inset:auto;width:100%;height:56svh;object-fit:cover;object-position:center}
         .hero-spacer{display:none}
-        .hero-foot{padding-top:1.1rem}
-        .hero-pause{bottom:auto;top:calc(4.2rem + 52vw)}
+        .hero-foot{padding-top:1.1rem;margin-top:auto}
+        .hero-pause{bottom:auto;top:calc(4.2rem + 56svh - 3.6rem)}
       }
 
+      .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
       .hero-foot{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:.9rem;padding:0 1.25rem 1.6rem;text-align:center}
       .hero-line{margin:0;font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.14em;font-size:clamp(.8rem,2.4vw,.95rem);color:var(--bone)}
       .hero-line strong{color:var(--bone-bright)}
