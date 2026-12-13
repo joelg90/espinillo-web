@@ -430,6 +430,9 @@
       }
       .to-top svg{display:block;flex:none}
       .to-top:hover{background:var(--surface-2);border-color:var(--bone);color:var(--bone-bright)}
+          .hero-logo-img{animation:heroBreathe 9s ease-in-out infinite}
+      @keyframes heroBreathe{0%,100%{transform:scale(1);filter:brightness(1)}50%{transform:scale(1.015);filter:brightness(1.07)}}
+      @media (prefers-reduced-motion: reduce){.hero-logo-img{animation:none}}
     </style>
   </head>
   <body>
@@ -468,7 +471,7 @@
       <!-- PORTADA -->
       <section class="hero" id="inicio">
         <h1 class="sr-only">Espinillo</h1>
-        <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/logo-loop-poster.jpg" aria-hidden="true"><source src="assets/logo-loop.mp4" type="video/mp4" /></video>
+        <img class="hero-video hero-logo-img" src="assets/logo-loop-poster.jpg" alt="Espinillo" />
         <div class="hero-spacer" aria-hidden="true"></div>
         <div class="hero-foot">
           <p class="hero-line">Metal desde Gualeguaychú</p>
@@ -477,7 +480,6 @@
             <a class="btn btn-ghost btn-fecha" href="#fecha"><span>18/12 · Alfonsina Bar</span><small>Fecha debut</small></a>
           </div>
         </div>
-        <button class="hero-pause" id="heroPause" type="button" aria-label="Pausar el logo animado">❚❚</button>
         <div class="hero-scroll">
           <a href="#escuchar" aria-label="Ir a Escuchar">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9l8 8 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -665,17 +667,6 @@
 
 
         /* Logo animado: pausa manual y respeto por reduced-motion */
-        var heroVideo = document.querySelector('.hero-video');
-        var heroPause = document.getElementById('heroPause');
-        if (heroVideo && heroPause) {
-          if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            heroVideo.removeAttribute('autoplay'); heroVideo.pause();
-            heroPause.textContent = '▶'; heroPause.setAttribute('aria-label','Reproducir el logo animado');
-          }
-          heroPause.addEventListener('click', function () {
-            if (heroVideo.paused) { heroVideo.play(); heroPause.textContent='❚❚'; heroPause.setAttribute('aria-label','Pausar el logo animado'); }
-            else { heroVideo.pause(); heroPause.textContent='▶'; heroPause.setAttribute('aria-label','Reproducir el logo animado'); }
-          });
         }
 
         document.getElementById('year').textContent = new Date().getFullYear();
