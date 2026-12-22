@@ -9,7 +9,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Espinillo" />
     <meta property="og:title" content="Espinillo — Metal desde Gualeguaychú" />
-    <meta property="og:description" content="Donde empieza el ruido. Disco debut en grabación. Debut en vivo: 18/12/2026 en Alfonsina Bar." />
+    <meta property="og:description" content="Donde empieza el ruido. Disco debut en grabación." />
     <meta property="og:url" content="https://espinillobanda.musica.ar/" />
     <meta property="og:image" content="https://espinillobanda.musica.ar/assets/og-espinillo.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -19,10 +19,7 @@
     <meta name="twitter:description" content="Donde empieza el ruido. Disco debut en grabación." />
     <meta name="twitter:image" content="https://espinillobanda.musica.ar/assets/og-espinillo.jpg" />
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@graph":[
-      {"@type":"MusicGroup","name":"Espinillo","genre":"Metal","url":"https://espinillobanda.musica.ar/","sameAs":["https://www.instagram.com/espinillo.banda/"],"foundingLocation":{"@type":"Place","name":"Gualeguaychú, Entre Ríos, Argentina"}},
-      {"@type":"MusicEvent","name":"Gualeguaychú Pesado — Espinillo en vivo","startDate":"2026-12-18T20:00:00-03:00","eventStatus":"https://schema.org/EventScheduled","location":{"@type":"Place","name":"Alfonsina Bar","address":{"@type":"PostalAddress","addressLocality":"Gualeguaychú","addressRegion":"Entre Ríos","addressCountry":"AR"}},"performer":[{"@type":"MusicGroup","name":"Plantera"},{"@type":"MusicGroup","name":"Fuego Interior"},{"@type":"MusicGroup","name":"Guadaña"},{"@type":"MusicGroup","name":"Espinillo"}],"offers":{"@type":"Offer","url":"https://alpogo.com/evento/plantera-en-gualeguaychu-30480","availability":"https://schema.org/InStock"}}
-    ]}
+    {"@context":"https://schema.org","@type":"MusicGroup","name":"Espinillo","genre":"Metal","url":"https://espinillobanda.musica.ar/","sameAs":["https://www.instagram.com/espinillo.banda/"],"foundingLocation":{"@type":"Place","name":"Gualeguaychú, Entre Ríos, Argentina"}}
     </script>
     <link rel="canonical" href="https://espinillobanda.musica.ar/" />
     <link rel="icon" href="assets/img/img-2f6270817888.webp" />
@@ -373,6 +370,9 @@
       }
       .fecha-line{color:var(--muted);margin:0 auto 1.4rem;font-size:1.05rem;max-width:34rem}
       .fecha-line strong{color:var(--bone)}
+      .fecha-item + .fecha-item{margin-top:3rem;padding-top:3rem;border-top:1px solid var(--line-soft)}
+      .fechas-vacio{color:var(--muted);margin:0 auto;max-width:32rem;font-size:1.05rem}
+      .fechas-vacio strong{color:var(--bone)}
 
       /* ---------- Merch ---------- */
       #merch{background:var(--carbon-2);border-top:1px solid var(--line-soft);text-align:center}
@@ -477,7 +477,6 @@
           <p class="hero-line">Metal desde Gualeguaychú</p>
           <div class="hero-ctas">
             <a class="btn btn-moss" href="#escuchar">Escuchar</a>
-            <a class="btn btn-ghost btn-fecha" href="#fecha"><span>18/12 · Alfonsina Bar</span><small>Fecha debut</small></a>
           </div>
         </div>
         <div class="hero-scroll">
@@ -508,18 +507,23 @@
         </div>
       </section>
 
-      <!-- FECHAS -->
+      <!-- FECHAS
+           Regla de Joel (22 dic. 2026): las fechas que ya pasaron se eliminan,
+           no quedan publicadas como próximas.
+           Cada fecha nueva va dentro de <article class="fecha-item"
+           data-vence="AAAA-MM-DDT00:00:00-03:00"> con data-vence = la medianoche
+           siguiente al show. Al vencer, el script del final la quita sola de la
+           página (y también cualquier botón de portada con el mismo data-vence);
+           si no queda ninguna, se muestra el aviso de abajo. Igual, al cargar
+           una fecha nueva hay que borrar del HTML las ya vencidas y su evento
+           en el JSON-LD, para que no queden en el código. -->
       <section class="section section-sm" id="fecha">
         <div class="wrap">
           <div class="sec-head">
             <h2>Fechas</h2>
           </div>
-          <figure class="debut-flyer">
-            <img src="assets/img/img-141ec3b55cfd.webp" alt="Flyer oficial de Gualeguaychú Pesado: Plantera, Fuego Interior, Guadaña y Espinillo, el viernes 18 de diciembre en Alfonsina Bar" />
-          </figure>
-          <p class="fecha-when"><time datetime="2026-12-18T20:00:00-03:00">18 de diciembre de 2026 · 20:00 hs</time> · Alfonsina Bar</p>
-          <p class="fecha-line"><strong>Gualeguaychú Pesado</strong> — Plantera · Fuego Interior · Guadaña · Espinillo</p>
-          <a class="btn btn-ghost" href="https://alpogo.com/evento/plantera-en-gualeguaychu-30480" target="_blank" rel="noopener">Entradas en Alpogo</a>
+          <div id="fechasLista"></div>
+          <p class="fechas-vacio" id="fechasVacio"><strong>Sin fechas anunciadas por ahora.</strong><br />Cuando haya una nueva, se anuncia acá.</p>
         </div>
       </section>
 
@@ -746,6 +750,20 @@
             if (Math.abs(dx) > 40) show(curMember, curShot + (dx < 0 ? 1 : -1));
           });
         }
+
+        /* Fechas vencidas: se eliminan solas al pasar el show.
+           data-vence es la medianoche siguiente a la fecha; vale para la
+           ficha en #fechasLista y para el botón de portada si lo hay. */
+        (function () {
+          var ahora = new Date();
+          document.querySelectorAll('[data-vence]').forEach(function (el) {
+            var vence = new Date(el.getAttribute('data-vence'));
+            if (!isNaN(vence) && ahora >= vence) el.remove();
+          });
+          var lista = document.getElementById('fechasLista');
+          var vacio = document.getElementById('fechasVacio');
+          if (lista && vacio) vacio.hidden = lista.children.length > 0;
+        })();
 
         /* Menú móvil */
         var menuBtn = document.getElementById('menuBtn');
